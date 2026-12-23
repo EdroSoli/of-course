@@ -4,6 +4,7 @@ Only facts are kept: title, platform, school, language, length, price kind, cert
 Coursera, edX and Udemy do not allow apps to copy their catalogue, so the page only opens a search there.
 Start it with: python collect.py
 """
+import gzip
 import html
 import json
 import re
@@ -25,15 +26,15 @@ SHELVES = {
     "Computer science": r"programm|software|python|java\b|javascript|\bc\+\+|\bc#|\.net|\bweb\b|html|\bcss\b|coding|developer|devops|git\b|github|linux|database|\bsql\b|algorithm|operating system|computer|cyber|security|cloud|azure|network|\bapp\b|apps\b|blockchain|kubernetes|docker|power platform|power apps|dynamics 365|microsoft 365|windows|informati[kc]|programmazione|ict\b",
     "Data and AI": r"\bdata\b|machine learning|deep learning|artificial intelligence|\bai\b|neural|statistic|analytics|big data|power bi|generative|llm|chatgpt|copilot|computer vision|natural language|\bdonn[ée]es\b|intelligence artificielle|künstliche intelligenz|\bki\b",
     "Engineering": r"engineer|robot|electronic|electric|mechanic|circuit|control system|thermodynam|aerospace|aircraft|manufactur|materials|structural|civil|automotive|energy|nuclear|ingegneri|ingénieur|technik|embedded|arduino|\biot\b|construction|architecture of|plc\b|matlab|hydraul|transport",
-    "Mathematics": r"mathem|algebra|calculus|geometry|probability|differential equation|topology|number theory|statistics|combinatori|logic\b|analysis i|graph theory|mathémat|matemat",
-    "Natural sciences": r"physic|chemi|biolog|astronom|geolog|earth|climate|environment|ecolog|quantum|ocean|genetic|genom|evolution|planet|botan|biodivers|scienze|umwelt|climat",
-    "Health": r"health|medic|nurs|clinical|patient|disease|cancer|pharma|anatomy|nutrition|psychiatr|mental|dementia|surg|dental|care\b|covid|santé|gesundheit|autis|midwi|vaccin|epidemi",
-    "Business and money": r"business|management|marketing|finance|financial|account|econom|entrepreneur|leadership|project management|strategy|investment|supply chain|human resources|startup|commerce|gestion|entreprise|wirtschaft|negotiat|agile|sales",
+    "Mathematics": r"fractals?|proofs?\b|mathem|algebra|calculus|geometry|probability|differential equation|topology|number theory|statistics|combinatori|logic\b|analysis i|graph theory|mathémat|matemat",
+    "Natural sciences": r"\bwater\b|acqua|natur|physic|chemi|biolog|astronom|geolog|earth|climate|environment|ecolog|quantum|ocean|genetic|genom|evolution|planet|botan|biodivers|scienze|umwelt|climat",
+    "Health": r"salute|physiolog|health|medic|nurs|clinical|patient|disease|cancer|pharma|anatomy|nutrition|psychiatr|\bmental|dementia|surg|dental|\bcare\b|healthcare|covid|santé|gesundheit|autis|midwi|vaccin|epidemi",
+    "Business and money": r"economia|impresa|organization|business|management|marketing|finance|financial|account|econom|entrepreneur|leadership|project management|strategy|investment|supply chain|human resources|startup|commerce|gestion|entreprise|wirtschaft|negotiat|agile|sales",
     "Arts and design": r"\bart\b|\barts\b|design|music|film|photograph|architecture|theatre|theater|fashion|drawing|painting|creative|animation|game design|media|dance|museum|cinema|musi[ck]|poetry",
-    "History and ideas": r"histor|philosoph|religio|ethic|literature|classic|ancient|medieval|roman|greek|archaeolog|anthropolog|cultur|civilization|theology|bible|novel|shakespeare|humanit|geschichte|histoire|war\b|renaissance",
+    "History and ideas": r"\bstoria|letteratur|filosof|literary|heritage|patrimonio|histor|philosoph|religio|ethic|literature|classic|ancient|medieval|roman|greek|archaeolog|anthropolog|cultur|civilization|theology|bible|novel|shakespeare|humanit|geschichte|histoire|war\b|renaissance",
     "Languages and writing": r"\benglish\b|french|spanish|german|italian|chinese|japanese|korean|arabic|russian|portuguese|language|linguist|writing|ielts|toefl|grammar|rhetoric|\bfrançais\b|deutsch|netherlands|dutch|norwegian|speaking",
-    "Society and law": r"politic|\blaw\b|legal|justice|society|social|sociolog|government|policy|international relation|human rights|gender|women|psycholog|migration|urban|city|cities|peace|democra|droit|recht|gesellschaft|sustainab|développement durable|journalis",
-    "Teaching and learning": r"teach|education|classroom|school|pedagog|learning design|child|student|teacher|enseign|lehr|lernen|didakt|study skills|curriculum|e-learning|mooc",
+    "Society and law": r"diritto|societ|personalit|communicat|soft skills|politic|\blaw\b|legal|justice|society|social|sociolog|government|policy|international relation|human rights|gender|women|psycholog|migration|urban|city|cities|peace|democra|droit|recht|gesellschaft|sustainab|développement durable|journalis",
+    "Teaching and learning": r"didattic|insegna|scuola|\boer\b|teach|education|classroom|school|pedagog|learning design|child|student|teacher|enseign|lehr|lernen|didakt|study skills|curriculum|e-learning|mooc",
 }
 OCW = {"1": ["Engineering"], "2": ["Engineering"], "3": ["Engineering"], "4": ["Arts and design"], "5": ["Natural sciences"], "6": ["Computer science", "Engineering"], "7": ["Natural sciences"], "8": ["Natural sciences"], "9": ["Health", "Natural sciences"], "10": ["Engineering"], "11": ["Society and law"], "12": ["Natural sciences"], "14": ["Business and money"], "15": ["Business and money"], "16": ["Engineering"],
        "17": ["Society and law"], "18": ["Mathematics"], "20": ["Engineering", "Health"], "21A": ["History and ideas", "Society and law"], "21F": ["Languages and writing"], "21G": ["Languages and writing"], "21H": ["History and ideas"], "21L": ["History and ideas"], "21M": ["Arts and design"], "21W": ["Languages and writing"], "22": ["Engineering"], "24": ["History and ideas"], "CMS": ["Arts and design"], "HST": ["Health"], "IDS": ["Data and AI"], "MAS": ["Arts and design", "Computer science"], "STS": ["History and ideas", "Society and law"], "WGS": ["Society and law"], "SP": ["Society and law"], "ES": ["Engineering"], "EC": ["Engineering"]}
@@ -46,7 +47,8 @@ def read(url, wait=40):
     for attempt in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=wait) as answer:
-                return answer.read(20_000_000).decode("utf-8", "replace")
+                page = answer.read(20_000_000)
+                return (gzip.decompress(page) if page[:2] == b"\x1f\x8b" else page).decode("utf-8", "replace")
         except OSError as problem:
             if attempt == 2:
                 raise
@@ -165,12 +167,78 @@ def reader_lists(fetch=read):
     return found
 
 
+NPTEL = {"Aerospace": "Engineering", "Agricultur": "Engineering", "Architect": "Arts and design", "Biotech": "Natural sciences", "Biological": "Natural sciences", "Chemical": "Engineering", "Chemistry": "Natural sciences", "Physic": "Natural sciences", "Atmospher": "Natural sciences", "Environment": "Natural sciences", "Humanities": "History and ideas", "Law": "Society and law", "Management": "Business and money", "Mathematics": "Mathematics", "Computer": "Computer science", "Design": "Arts and design", "Engineering": "Engineering", "Metallurgy": "Engineering", "Textile": "Engineering", "Ocean": "Engineering"}
+
+
+def nptel(fetch=read):
+    """NPTEL: the universities of technology of India. Complete lectures as videos, free. The exam costs a little."""
+    page = html.unescape(fetch("https://nptel.ac.in/courses"))
+    fields = dict(re.findall(r'"id":\[0,(\d{3})\],"name":\[0,"([^"]+)"\]', page))
+    found = []
+    for number, title, person, field, weeks, more in {m[0]: m for m in re.findall(r'\["(\d{9})","((?:[^"\\]|\\.)+)","([^"]*)",\d+,(\d+),\d+,(\d+),"[^"]*",[^\[\]]*?"(noc\w*|)"', page)}.values():
+        name = fields.get(field, "")
+        shelf = next((v for k, v in NPTEL.items() if k in name), "")
+        found.append(make(title.replace('\\"', '"'), "https://nptel.ac.in/courses/" + number, "NPTEL", person or "IIT, India", "en", "free", bool(more), 0, "university", "video", on=shelves(title, first=[shelf]) if shelf else None, extra=name))
+    return found
+
+
+def textbooks(fetch=read):
+    """Open Textbook Library, University of Minnesota (CC BY 4.0). They ask programs to be slow, so I read only their map: one page."""
+    small = {"and", "of", "the", "in", "to", "for", "a", "an", "with", "on", "from", "by", "or", "at", "as"}
+    found = []
+    for path in re.findall(r"<loc>https://open\.umn\.edu/opentextbooks/textbooks/([\w-]+)</loc>", fetch("https://open.umn.edu/sitemap.xml.gz")):
+        words = re.sub(r"^\d+$|-(?:\d{4,}|[0-9a-f]{8}.*)$", "", path).split("-")
+        title = " ".join(w if w in small and i else ROMAN.get(w, w.capitalize()) for i, w in enumerate(words))
+        title = re.sub(r"\b(\w{3,}) S\b", r"\1's", title)
+        if path not in ("submit", "newest", "in_development") and len(title) > 4:
+            found.append(make(title, "https://open.umn.edu/opentextbooks/textbooks/" + path, "Open Textbook Library", "", "es" if re.search(r"\b(?:de|para|introducci|espa)", path) else "en", "free", level="university", kind="book", reuse="see the book"))
+    return found
+
+
+def federica(fetch=read):
+    """Federica Web Learning, the University of Naples. Free, and mostly in Italian."""
+    found = {}
+    for card in re.split(r'<div class="mooc-main-box', re.sub(r"\s+", " ", fetch("https://www.federica.eu/tutti-i-mooc/")))[1:]:
+        link, words = re.search(r'<a href="(https://lms\.federica\.eu/course/view\.php\?id=\d+)"[^>]*>(.*?)</a>', card, re.S), [text(x) for x in re.findall(r'small-info-regular">(.*?)</div>', card, re.S)]
+        if link:
+            person = re.search(r'docente-box">(.*?)</div>', card, re.S)
+            found[link[1]] = make(link[2], link[1], "Federica", text(person[1]) if person else "University of Naples Federico II", next((w.lower() for w in words if len(w) == 2), "it"), "free", level="university")
+    return list(found.values())
+
+
+def mahara(fetch=read):
+    """Mahara-Tech, free technology courses in Arabic from the Egyptian Ministry of Communications."""
+    found = {}
+    for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 110, 229, 278, 285, 300, 301, 302):
+        for url, title in re.findall(r'<a href="(https://maharatech\.gov\.eg/course/view\.php\?id=\d+)"><h5>(.*?)</h5>', fetch(f"https://maharatech.gov.eg/course/index.php?categoryid={n}"), re.S):
+            found[url] = make(title, url, "Mahara-Tech", "ITI, Egypt", "ar", "free", True, extra="programming software")
+        time.sleep(0.4)
+    return list(found.values())
+
+
+def polimi(fetch=read):
+    """POK, the free courses of Politecnico di Milano."""
+    found = {}
+    for n in range(0, 15):
+        cards = re.split(r'<div class="rui-course-card "', re.sub(r"\s+", " ", fetch(f"https://www.pok.polimi.it/course/index.php?categoryid=1&perpage=20&page={n}")))[1:]
+        new = {}
+        for card in cards:
+            url, title, lang = re.search(r'href="(https://www\.pok\.polimi\.it/course/view\.php\?id=\d+)"', card), re.search(r'<h\d[^>]*>(.*?)</h\d>|aria-label="([^"]{6,})"[^>]*>\s*</a>', card, re.S), re.search(r'rui-icon-container">\s*([a-z]{2})\s*</div>', card)
+            if url and title:
+                new[url[1]] = make(re.sub(r"^(?:Course name|Nome del corso|Titolo del corso)\s+", "", text(title[1] or title[2])), url[1], "POK, Politecnico di Milano", "Politecnico di Milano", lang[1] if lang else "en", "free", True, level="university")
+        if not set(new) - set(found):
+            break
+        found.update(new)
+        time.sleep(0.5)
+    return list(found.values())
+
+
 def by_hand():
     more = json.loads((HERE / "data" / "more.json").read_text(encoding="utf-8"))
     return [make(**c) for c in more["courses"]], more["platforms"]
 
 
-SOURCES = {"MIT OpenCourseWare": mit, "Open Yale Courses": yale, "FutureLearn": futurelearn, "FUN": fun, "openHPI": moochub("https://open.hpi.de/bridges/moochub/courses", "openHPI"), "iMooX": moochub("https://imoox.at/mooc/local/moochubs/classes/webservice.php", "iMooX"), "Microsoft Learn": microsoft, "Free Ebook Foundation list": reader_lists}
+SOURCES = {"MIT OpenCourseWare": mit, "Open Yale Courses": yale, "FutureLearn": futurelearn, "FUN": fun, "openHPI": moochub("https://open.hpi.de/bridges/moochub/courses", "openHPI"), "iMooX": moochub("https://imoox.at/mooc/local/moochubs/classes/webservice.php", "iMooX"), "Microsoft Learn": microsoft, "Free Ebook Foundation list": reader_lists, "NPTEL": nptel, "Open Textbook Library": textbooks, "Federica, Naples": federica, "Mahara-Tech": mahara, "POK, Politecnico di Milano": polimi}
 
 
 def collect(sources=SOURCES, old=None, today=None, say=print):
@@ -201,7 +269,7 @@ def collect(sources=SOURCES, old=None, today=None, say=print):
             clean.append(c)
     newest = {}                                             # MIT keeps the old years of the same course. The newest one is enough
     for c in clean:
-        if c["p"] == "MIT OpenCourseWare" and c["y"]:
+        if c["p"] == "MIT OpenCourseWare" and c.get("y"):
             newest[c["t"].lower()] = max(c["y"], newest.get(c["t"].lower(), 0))
     clean = [c for c in clean if c["p"] != "MIT OpenCourseWare" or not c.get("y") or c["y"] == newest[c["t"].lower()]]
     return {"made": today.isoformat(), "courses": clean, "sources": state, "platforms": platforms}

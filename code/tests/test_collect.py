@@ -47,3 +47,25 @@ def test_saved_library_is_complete():
     assert not any(c["f"] in ("Coursera", "edX") for c in data["courses"])          # their rules do not allow it
     for shelf in collect.SHELVES:
         assert sum(shelf in c["o"] for c in data["courses"]) > 100, shelf
+
+
+def test_nptel_and_textbooks():
+    page = '&quot;id&quot;:[0,112],&quot;name&quot;:[0,&quot;Mechanical Engineering&quot;] ["112105001","Robotics","Prof. A",4,112,0,12,"PG",0,10,10,1,"noc27_me1"],["112105002","Noise","Prof. B",4,112,0,12,"",0,10,-1,0,""]'
+    a, b = collect.nptel(lambda url: page)
+    assert a["t"] == "Robotics" and a["z"] and "Engineering" in a["o"] and not b["z"] and a["u"].endswith("/112105001")
+    books = "".join(f"<loc>https://open.umn.edu/opentextbooks/textbooks/{s}</loc>" for s in ("book-of-proof", "submit", "introduction-to-the-history-of-art"))
+    c, d = collect.textbooks(lambda url: books)
+    assert c["t"] == "Book of Proof" and c["k"] == "book" and d["t"] == "Introduction to the History of Art" and c["r"]
+
+
+def test_italian_and_arabic_platforms(monkeypatch):
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    card = '<div\n class="x"><div class="mooc-main-box"><div class="categoryname small-info-regular"> corso </div><div class="categoryname small-info-regular"> EN </div><a href="https://lms.federica.eu/course/view.php?id=7"\n class="e">Design is the Answer</a><div class="docente-box">A. Bell</div></div>'
+    a, = collect.federica(lambda url: card + card)
+    assert (a["t"], a["l"], a["s"]) == ("Design is the Answer", "en", "A. Bell")
+    b, = collect.mahara(lambda url: '<a href="https://maharatech.gov.eg/course/view.php?id=2"><h5>Java basics</h5></a>')
+    assert b["l"] == "ar" and b["c"] == "free" and "Computer science" in b["o"]
+
+
+def test_fundamentals_are_not_about_health():
+    assert "Health" not in collect.shelves("Fundamentals of circuits") and "Health" in collect.shelves("Mental health")
