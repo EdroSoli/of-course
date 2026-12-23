@@ -6,7 +6,7 @@
 
 ![The first page of Of Course, with the subjects as books on a shelf](assets/home.png)
 
-**Status:** Working software, not online yet.
+**Status:** Online. [Try it live](https://edrosoli.github.io/of-course/)
 
 **Built with:** JavaScript, HTML, CSS, Python
 
@@ -25,7 +25,7 @@ One library with 8,187 courses from many platforms, 6,523 of them free. Find the
 
 ## Start it
 
-Download the project and open `code/index.html` in your browser. You need nothing else.
+[Open it online](https://edrosoli.github.io/of-course/), or download the project and open `code/index.html` in your browser. You need nothing else.
 
 ![Courses about robotics](assets/results.png)
 
