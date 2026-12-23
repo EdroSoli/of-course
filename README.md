@@ -22,6 +22,7 @@ One library with 14,295 courses and textbooks from many platforms, 12,631 of the
 - Teachers: find courses that you may use again in your lessons
 - Keep courses on your own desk
 - Open the same search in Coursera, edX, Udemy and more
+- See your next course, and the day you finish it
 - Use it in English or in Arabic
 
 ## Start it
@@ -43,7 +44,7 @@ The idea, the design and the rest of the code are mine.
 
 ## How I checked it
 
-16 automatic tests pass. They check how the lists are read, that no course comes twice, the search, and the filters.
+17 automatic tests pass. They check how the lists are read, that no course comes twice, the search, and the filters.
 
 To run the tests yourself:
 
@@ -65,6 +66,7 @@ Coursera, edX and Udemy do not allow other apps to copy their list, so only a se
 
 - `collect.py` reads the open lists and gives every course a subject, a price, a language and a length, when the platform says it.
 - `search.js` looks for your words, and puts the best courses first.
+- The desk shows one next course. From the hours of the course and your hours each week it finds the day you finish.
 - Your desk stays in your own browser.
 
 ### Get new courses
@@ -99,6 +101,7 @@ python collect.py
 - للمعلمين: دورات يمكنكم استخدامها في دروسكم
 - احتفظ بالدورات على مكتبك
 - افتح نفس البحث في Coursera وedX وUdemy وغيرها
+- شاهد دورتك التالية ويوم إنهائها
 - استخدمه بالإنجليزية أو بالعربية
 
 </div>

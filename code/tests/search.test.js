@@ -15,3 +15,5 @@ test("filters", () => {
 });
 test("looking around mixes the platforms", () => assert.deepEqual(names(Search.mix([c("1"), c("2"), c("3"), c("Y", { p: "Yale" })])), ["1", "Y", "2", "3"]));
 test("a search in other places is a safe address", () => { for (const [, url] of Search.outside("c++ & <b>")) { assert.match(url, /^https:\/\//); assert.ok(!/[<> ]/.test(url)); } });
+
+test("the day you finish", () => { assert.equal(Search.finish(12, 3, "2026-12-23"), "2027-01-20"); assert.equal(Search.finish(1, 7, "2026-12-23"), "2026-12-24"); assert.equal(Search.finish(0, 3, "2026-12-23"), null); assert.equal(Search.finish(10, 0, "2026-12-23"), null); });

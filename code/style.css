@@ -26,3 +26,5 @@ footer { margin-top: 40px; padding-block: 26px; color: var(--soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .language { flex: none; min-height: 36px; padding: 5px 14px; border: 1px solid currentColor; border-radius: 20px; background: none; color: inherit; font: 700 .95rem/1.4 "Segoe UI", Tahoma, sans-serif; cursor: pointer; }
 [dir=rtl] body, [dir=rtl] :is(h1, h2, h3, button, input, select, textarea) { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; letter-spacing: 0; }
+.check { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 4px 0 0; font-size: .88rem; opacity: .8; } .check a { color: inherit; }
+.next { margin: 26px 0 34px; padding-inline-start: 20px; border-inline-start: 6px solid #e8590c; } .next h2 { margin: 0 0 8px; } .next .buttons { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; } .next input { width: 84px; }

@@ -43,6 +43,8 @@
   }
   const OUTSIDE = { Coursera: "https://www.coursera.org/search?query=", edX: "https://www.edx.org/search?q=", Udemy: "https://www.udemy.com/courses/search/?q=", YouTube: "https://www.youtube.com/results?search_query=", "Khan Academy": "https://www.khanacademy.org/search?page_search_query=", "Class Central": "https://www.classcentral.com/search?q=" };
   const outside = (text) => Object.entries(OUTSIDE).map(([name, url]) => [name, url + encodeURIComponent(text.trim() + (name === "YouTube" ? " full course" : ""))]);
-  root.Search = { flat, prepare, wishes, find, mix, outside };
+  // When do you finish? hours of the course, hours each week.
+  const finish = (hours, week, today) => (hours > 0 && week > 0 ? new Date(Date.parse(today + "T00:00Z") + Math.ceil((hours / week) * 7) * 864e5).toISOString().slice(0, 10) : null);
+  root.Search = { finish, flat, prepare, wishes, find, mix, outside };
   if (typeof module !== "undefined") module.exports = root.Search;
 })(typeof window === "undefined" ? {} : window);
