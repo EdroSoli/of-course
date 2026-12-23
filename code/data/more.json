@@ -1,0 +1,382 @@
+{
+ "courses": [
+  {
+   "title": "CS50: Introduction to Computer Science",
+   "url": "https://cs50.harvard.edu/x/",
+   "platform": "Harvard CS50",
+   "school": "Harvard University",
+   "on": [
+    "Computer science"
+   ],
+   "cert": true,
+   "level": "beginner"
+  },
+  {
+   "title": "CS50's Introduction to Programming with Python",
+   "url": "https://cs50.harvard.edu/python/",
+   "platform": "Harvard CS50",
+   "school": "Harvard University",
+   "on": [
+    "Computer science"
+   ],
+   "cert": true,
+   "level": "beginner"
+  },
+  {
+   "title": "CS50's Introduction to Artificial Intelligence with Python",
+   "url": "https://cs50.harvard.edu/ai/",
+   "platform": "Harvard CS50",
+   "school": "Harvard University",
+   "on": [
+    "Data and AI",
+    "Computer science"
+   ],
+   "cert": true,
+   "level": "intermediate"
+  },
+  {
+   "title": "Elements of AI",
+   "url": "https://www.elementsofai.com/",
+   "platform": "Elements of AI",
+   "school": "University of Helsinki",
+   "on": [
+    "Data and AI"
+   ],
+   "cert": true,
+   "level": "beginner"
+  },
+  {
+   "title": "Full Stack Open",
+   "url": "https://fullstackopen.com/en/",
+   "platform": "Full Stack Open",
+   "school": "University of Helsinki",
+   "on": [
+    "Computer science"
+   ],
+   "cert": true,
+   "level": "intermediate"
+  },
+  {
+   "title": "Practical Deep Learning for Coders",
+   "url": "https://course.fast.ai/",
+   "platform": "fast.ai",
+   "school": "fast.ai",
+   "on": [
+    "Data and AI"
+   ],
+   "level": "intermediate"
+  },
+  {
+   "title": "Learn Python, pandas and machine learning in short courses",
+   "url": "https://www.kaggle.com/learn",
+   "platform": "Kaggle",
+   "school": "Kaggle",
+   "on": [
+    "Data and AI",
+    "Computer science"
+   ],
+   "cert": true,
+   "level": "beginner"
+  },
+  {
+   "title": "Justice: What's the Right Thing to Do?",
+   "url": "https://www.youtube.com/playlist?list=PL30C13C91CFFEFEA6",
+   "platform": "YouTube",
+   "school": "Harvard University",
+   "on": [
+    "History and ideas",
+    "Society and law"
+   ],
+   "kind": "video",
+   "level": "beginner"
+  },
+  {
+   "title": "Crash Course: World History",
+   "url": "https://www.youtube.com/playlist?list=PLBDA2E52FB1EF80C9",
+   "platform": "YouTube",
+   "school": "CrashCourse",
+   "on": [
+    "History and ideas"
+   ],
+   "kind": "video",
+   "level": "beginner"
+  },
+  {
+   "title": "Crash Course: Philosophy",
+   "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR",
+   "platform": "YouTube",
+   "school": "CrashCourse",
+   "on": [
+    "History and ideas"
+   ],
+   "kind": "video",
+   "level": "beginner"
+  },
+  {
+   "title": "Crash Course: Psychology",
+   "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtOPRKzVLY0jJY-uHOH9KVU6",
+   "platform": "YouTube",
+   "school": "CrashCourse",
+   "on": [
+    "Society and law"
+   ],
+   "kind": "video",
+   "level": "beginner"
+  },
+  {
+   "title": "Essence of Linear Algebra",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+   "platform": "YouTube",
+   "school": "3Blue1Brown",
+   "on": [
+    "Mathematics"
+   ],
+   "kind": "video",
+   "level": "beginner"
+  },
+  {
+   "title": "Essence of Calculus",
+   "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+   "platform": "YouTube",
+   "school": "3Blue1Brown",
+   "on": [
+    "Mathematics"
+   ],
+   "kind": "video",
+   "level": "beginner"
+  },
+  {
+   "title": "Control Bootcamp",
+   "url": "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m",
+   "platform": "YouTube",
+   "school": "Steve Brunton",
+   "on": [
+    "Engineering"
+   ],
+   "kind": "video",
+   "level": "university"
+  },
+  {
+   "title": "Modern Robotics",
+   "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+   "platform": "Northwestern University",
+   "school": "Northwestern University",
+   "on": [
+    "Engineering"
+   ],
+   "level": "university"
+  }
+ ],
+ "platforms": [
+  {
+   "name": "Coursera",
+   "url": "https://www.coursera.org/",
+   "kind": "big",
+   "what": "Courses from universities and companies, on every subject.",
+   "how": "Some courses are free to watch. Certificates cost money, and you can ask for financial aid."
+  },
+  {
+   "name": "edX",
+   "url": "https://www.edx.org/",
+   "kind": "big",
+   "what": "University courses, started by Harvard and MIT.",
+   "how": "Many are free for some weeks. The certificate costs money."
+  },
+  {
+   "name": "Udemy",
+   "url": "https://www.udemy.com/",
+   "kind": "big",
+   "what": "Practical courses that anybody can teach.",
+   "how": "Paid, and often on sale. Read the reviews first."
+  },
+  {
+   "name": "FutureLearn",
+   "url": "https://www.futurelearn.com/",
+   "kind": "big",
+   "what": "Short courses, strong in health, history and languages.",
+   "how": "All of the open ones are in this library."
+  },
+  {
+   "name": "Khan Academy",
+   "url": "https://www.khanacademy.org/",
+   "kind": "big",
+   "what": "School maths, science, economics and more.",
+   "how": "Free, with exercises."
+  },
+  {
+   "name": "Udacity",
+   "url": "https://www.udacity.com/",
+   "kind": "big",
+   "what": "Programs for tech jobs.",
+   "how": "Mostly paid. Some single courses are free."
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com/",
+   "kind": "big",
+   "what": "Full courses in every language.",
+   "how": "Free, without a certificate."
+  },
+  {
+   "name": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/",
+   "kind": "school",
+   "what": "Real courses of MIT, with notes, exams and sometimes videos.",
+   "how": "Free. All of them are in this library."
+  },
+  {
+   "name": "Open Yale Courses",
+   "url": "https://oyc.yale.edu/",
+   "kind": "school",
+   "what": "Complete lectures, many about history and literature.",
+   "how": "Free. All of them are in this library."
+  },
+  {
+   "name": "Harvard, online courses",
+   "url": "https://pll.harvard.edu/catalog",
+   "kind": "school",
+   "what": "The online catalogue of Harvard, also with CS50.",
+   "how": "Use the filter for free courses."
+  },
+  {
+   "name": "Stanford Online",
+   "url": "https://online.stanford.edu/",
+   "kind": "school",
+   "what": "Courses of Stanford, mostly technology and health.",
+   "how": "Some are free."
+  },
+  {
+   "name": "OpenLearn",
+   "url": "https://www.open.edu/openlearn/",
+   "kind": "school",
+   "what": "Free courses of the Open University in the UK.",
+   "how": "Free, with a statement of participation."
+  },
+  {
+   "name": "POK, Politecnico di Milano",
+   "url": "https://www.pok.polimi.it/",
+   "kind": "italy",
+   "what": "The free courses of Politecnico di Milano.",
+   "how": "Good before you start a master at Polimi."
+  },
+  {
+   "name": "Federica Web Learning",
+   "url": "https://www.federica.eu/",
+   "kind": "italy",
+   "what": "University of Naples: humanities, languages, science.",
+   "how": "Mostly in Italian."
+  },
+  {
+   "name": "EduOpen",
+   "url": "https://learn.eduopen.org/",
+   "kind": "italy",
+   "what": "Courses of Italian universities together.",
+   "how": "Mostly in Italian."
+  },
+  {
+   "name": "Edraak",
+   "url": "https://www.edraak.org/",
+   "kind": "arabic",
+   "what": "Courses in Arabic from the Queen Rania Foundation.",
+   "how": "Free, for work and for school."
+  },
+  {
+   "name": "Mahara-Tech",
+   "url": "https://maharatech.gov.eg/",
+   "kind": "arabic",
+   "what": "Technology courses in Arabic, from ITI in Egypt.",
+   "how": "Free, from the Egyptian ministry of communications."
+  },
+  {
+   "name": "Rwaq",
+   "url": "https://rwaq.org/",
+   "kind": "arabic",
+   "what": "University subjects in Arabic.",
+   "how": "Free."
+  },
+  {
+   "name": "FUN",
+   "url": "https://www.fun-mooc.fr/en/",
+   "kind": "europe",
+   "what": "French universities, mostly in French.",
+   "how": "All of them are in this library."
+  },
+  {
+   "name": "openHPI",
+   "url": "https://open.hpi.de/",
+   "kind": "europe",
+   "what": "Computer science from Germany.",
+   "how": "Free, with a certificate."
+  },
+  {
+   "name": "iMooX",
+   "url": "https://imoox.at/",
+   "kind": "europe",
+   "what": "Austrian universities, mostly in German.",
+   "how": "Free, and teachers may often use the material again."
+  },
+  {
+   "name": "NPTEL",
+   "url": "https://nptel.ac.in/",
+   "kind": "world",
+   "what": "Engineering and science from the Indian Institutes of Technology.",
+   "how": "Free to watch. The exam for the certificate costs money."
+  },
+  {
+   "name": "Saylor Academy",
+   "url": "https://www.saylor.org/",
+   "kind": "world",
+   "what": "Complete college courses.",
+   "how": "Free, with a certificate."
+  },
+  {
+   "name": "Alison",
+   "url": "https://alison.com/",
+   "kind": "world",
+   "what": "Job skills, from offices to health care.",
+   "how": "Free to learn. The certificate costs money."
+  },
+  {
+   "name": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/learn",
+   "kind": "code",
+   "what": "Learn to program step by step.",
+   "how": "Free, with certificates."
+  },
+  {
+   "name": "Kaggle Learn",
+   "url": "https://www.kaggle.com/learn",
+   "kind": "code",
+   "what": "Short courses about data and Python.",
+   "how": "Free."
+  },
+  {
+   "name": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/training/",
+   "kind": "code",
+   "what": "Cloud, office tools and programming.",
+   "how": "Free. All the learning paths are in this library."
+  },
+  {
+   "name": "Codecademy",
+   "url": "https://www.codecademy.com/",
+   "kind": "code",
+   "what": "Program in the browser.",
+   "how": "The basics are free."
+  },
+  {
+   "name": "Duolingo",
+   "url": "https://www.duolingo.com/",
+   "kind": "language",
+   "what": "A little of a language every day.",
+   "how": "Free, with adverts."
+  },
+  {
+   "name": "Class Central",
+   "url": "https://www.classcentral.com/",
+   "kind": "world",
+   "what": "A search engine for online courses, with reviews.",
+   "how": "Useful when you do not find it here."
+  }
+ ]
+}

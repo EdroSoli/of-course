@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Of Course: one library for online courses</title>
+<meta name="description" content="Thousands of free and paid online courses from many platforms, on every subject. Search once, and take the course at its own platform.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wide"><a class="name" href="#library">Of Course<i>.</i></a><nav aria-label="Main"><a href="#library">Library</a><a href="#desk">My desk <b id="count" hidden></b></a><a href="#platforms">Platforms</a><a href="#about">About</a></nav></header>
+<main>
+<section id="library">
+<div class="hall"><div class="wide">
+<h1>Learn anything?<br>Of course.</h1>
+<p id="lead"></p>
+<form id="ask" role="search"><input id="words" type="search" aria-label="What do you want to learn?" placeholder="What do you want to learn?" autocomplete="off"><button>Search</button></form>
+</div>
+<div class="shelf" id="shelf" role="group" aria-label="Subjects"></div><div class="plank"></div></div>
+<div class="wide">
+<div class="filters">
+<label>Price <select id="price"><option value="">All</option><option value="free">Free</option><option value="part">Free to start</option><option value="paid">Paid</option></select></label>
+<label>Language <select id="lang"><option value="">All</option></select></label>
+<label>Time <select id="time"><option value="">Any</option><option value="5">Up to 5 hours</option><option value="20">Up to 20 hours</option><option value="999">More than 20 hours</option></select></label>
+<label>Level <select id="level"><option value="">All</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="university">University</option></select></label>
+<label>Platform <select id="platform"><option value="">All</option></select></label>
+<label class="tick"><input type="checkbox" id="cert"> Certificate</label>
+<label class="tick"><input type="checkbox" id="reuse"> Teachers may reuse it</label>
+</div>
+<p id="found" role="status"></p>
+<ul id="list"></ul>
+<p class="center"><button type="button" id="more" class="plain" hidden>Show more</button></p>
+<aside id="elsewhere"><h2>Look for it in other places too</h2><p>These platforms do not share their catalogue, so I open the search there for you.</p><p class="buttons" id="outside"></p></aside>
+</div>
+</section>
+<section id="desk" class="wide page" hidden><h1>My desk</h1><p>Your courses stay in this browser. Nobody else can see them.</p><div id="mine"></div></section>
+<section id="platforms" class="wide page" hidden><h1>Platforms</h1><p>Where you can learn, and what it costs. Prices change, so check on their page.</p><div id="spots"></div></section>
+<section id="about" class="wide page" hidden><h1>About</h1><p>Of Course is a library card, not a school. You find the course here, and you take it at its own platform.</p><h2>What the words mean</h2><dl><dt>Free</dt><dd>You can learn everything without paying. A certificate can still cost money.</dd><dt>Free to start</dt><dd>You can begin for free, but some parts or a longer access cost money.</dd><dt>Paid</dt><dd>You pay first.</dd><dt>Teachers may reuse it</dt><dd>The course has an open licence. You can use the material in your lessons, if you name the author and follow the licence.</dd></dl><h2>Where the courses come from</h2><ul id="sources"></ul><p>Coursera, edX and Udemy do not allow other apps to copy their catalogue. That is why only the search opens there.</p><p>Built on the <a href="https://github.com/EbookFoundation/free-programming-books">list of free courses</a> of the Free Ebook Foundation (CC BY 4.0). This is an independent student project.</p></section>
+</main>
+<footer class="wide"><p>Made by <a href="https://edrosoli.github.io/">Abdallah Soliman</a>. Last update: <span id="made"></span>.</p></footer>
+<script src="data.js"></script>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
