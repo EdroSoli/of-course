@@ -1,12 +1,12 @@
 # Of Course
 
-[![Tests](https://github.com/EdroSoli/of-course/actions/workflows/tests.yml/badge.svg)](https://github.com/EdroSoli/of-course/actions/workflows/tests.yml)
+[![Tests](https://github.com/abdallahmsoliman/of-course/actions/workflows/tests.yml/badge.svg)](https://github.com/abdallahmsoliman/of-course/actions/workflows/tests.yml)
 
 **For everybody who wants to learn something, from robots to poetry.**
 
 ![The first page of Of Course, with the subjects as books on a shelf](assets/home.png)
 
-**Status:** Online. [Try it live](https://edrosoli.github.io/of-course/)
+**Status:** Online. [Try it live](https://abdallahmsoliman.github.io/of-course/)
 
 **Built with:** JavaScript, HTML, CSS, Python
 
@@ -27,7 +27,7 @@ One library with 14,295 courses and textbooks from many platforms, 12,631 of the
 
 ## Start it
 
-[Open it online](https://edrosoli.github.io/of-course/), or download the project and open `code/index.html` in your browser. You need nothing else.
+[Open it online](https://abdallahmsoliman.github.io/of-course/), or download the project and open `code/index.html` in your browser. You need nothing else.
 
 ![Courses about robotics](assets/results.png)
 
@@ -110,4 +110,4 @@ python collect.py
 
 The code is MIT, see [LICENSE](LICENSE). The list of the Free Ebook Foundation is CC BY 4.0. The courses belong to their platforms, and every course shows its own licence when it has an open one.
 
-Made by [Abdallah Soliman](https://edrosoli.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
+Made by [Abdallah Soliman](https://abdallahmsoliman.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
